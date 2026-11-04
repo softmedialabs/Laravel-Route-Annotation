@@ -1,6 +1,6 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Console\Commands;
+namespace SoftmediaLabs\RouteAnnotation\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -92,9 +92,9 @@ class RouteAnnotationInstallAiCommand extends Command
 <!-- route-annotation:start -->
 ## Route Annotation Guidelines
 
-This project uses `softmedia/route-annotation` for controller routing via PHP 8 Attributes.
+This project uses `softmedialabs/laravel-route-annotation` for controller routing via PHP 8 Attributes.
 - **Do NOT** register routes in `routes/web.php` or `routes/api.php` for annotated controllers.
-- Declare routes directly on Controller classes and methods using `Softmedia\RouteAnnotation\Attributes\*` (e.g., `#[Get]`, `#[Post]`, `#[Prefix]`, `#[Middleware]`, `#[WhereNumber]`, `#[Resource]`, etc.).
+- Declare routes directly on Controller classes and methods using `SoftmediaLabs\RouteAnnotation\Attributes\*` (e.g., `#[Get]`, `#[Post]`, `#[Prefix]`, `#[Middleware]`, `#[WhereNumber]`, `#[Resource]`, etc.).
 - Follow detailed guidelines in `.agents/rules/route-annotation.md` or invoke the `route-annotation` skill.
 - Verify routes with `php artisan route-annotation:list` or `php artisan route:list`.
 <!-- route-annotation:end -->

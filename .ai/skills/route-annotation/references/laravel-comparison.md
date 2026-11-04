@@ -1,6 +1,6 @@
 # Laravel Routing Comparison Cheatsheet
 
-Quick reference mapping traditional Laravel route definitions (`routes/web.php` / `routes/api.php`) to `softmedia/route-annotation` attributes.
+Quick reference mapping traditional Laravel route definitions (`routes/web.php` / `routes/api.php`) to `softmedialabs/laravel-route-annotation` attributes.
 
 | Traditional Laravel Routing | Route Annotation Attribute |
 |---|---|
@@ -54,10 +54,10 @@ Route::prefix('api/v1/users')
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\Prefix;
-use Softmedia\RouteAnnotation\Attributes\WhereNumber;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Prefix;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereNumber;
 
 #[Prefix('api/v1/users', name: 'api.v1.users.')]
 #[Middleware(['api', 'auth:sanctum'])]

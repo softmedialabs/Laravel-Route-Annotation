@@ -1,8 +1,8 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests\Fixtures;
+namespace SoftmediaLabs\RouteAnnotation\Tests\Fixtures;
 
-use Softmedia\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
 
 abstract class AbstractController
 {

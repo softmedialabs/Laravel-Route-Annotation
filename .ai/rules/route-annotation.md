@@ -1,40 +1,40 @@
 # Laravel Route Annotation Guidelines for AI Agents
 
 ## Overview
-This application uses the `softmedia/route-annotation` package.
+This application uses the `softmedialabs/laravel-route-annotation` package.
 **CRITICAL**: Do NOT define routes in `routes/web.php` or `routes/api.php` for controllers that use Route Annotations. Instead, declare all routing definitions directly on the Controller classes and methods using PHP 8 Attributes.
 
 ## Namespace Import
-Always import attributes from `Softmedia\RouteAnnotation\Attributes\*`:
+Always import attributes from `SoftmediaLabs\RouteAnnotation\Attributes\*`:
 ```php
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Post;
-use Softmedia\RouteAnnotation\Attributes\Put;
-use Softmedia\RouteAnnotation\Attributes\Patch;
-use Softmedia\RouteAnnotation\Attributes\Delete;
-use Softmedia\RouteAnnotation\Attributes\Options;
-use Softmedia\RouteAnnotation\Attributes\Any;
-use Softmedia\RouteAnnotation\Attributes\Route;
-use Softmedia\RouteAnnotation\Attributes\Fallback;
-use Softmedia\RouteAnnotation\Attributes\Prefix;
-use Softmedia\RouteAnnotation\Attributes\RouteName;
-use Softmedia\RouteAnnotation\Attributes\Domain;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\WithoutMiddleware;
-use Softmedia\RouteAnnotation\Attributes\Can;
-use Softmedia\RouteAnnotation\Attributes\Where;
-use Softmedia\RouteAnnotation\Attributes\WhereNumber;
-use Softmedia\RouteAnnotation\Attributes\WhereAlpha;
-use Softmedia\RouteAnnotation\Attributes\WhereAlphaNumeric;
-use Softmedia\RouteAnnotation\Attributes\WhereUuid;
-use Softmedia\RouteAnnotation\Attributes\WhereUlid;
-use Softmedia\RouteAnnotation\Attributes\WhereIn;
-use Softmedia\RouteAnnotation\Attributes\WithTrashed;
-use Softmedia\RouteAnnotation\Attributes\ScopeBindings;
-use Softmedia\RouteAnnotation\Attributes\WithoutScopedBindings;
-use Softmedia\RouteAnnotation\Attributes\Defaults;
-use Softmedia\RouteAnnotation\Attributes\Resource;
-use Softmedia\RouteAnnotation\Attributes\ApiResource;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Post;
+use SoftmediaLabs\RouteAnnotation\Attributes\Put;
+use SoftmediaLabs\RouteAnnotation\Attributes\Patch;
+use SoftmediaLabs\RouteAnnotation\Attributes\Delete;
+use SoftmediaLabs\RouteAnnotation\Attributes\Options;
+use SoftmediaLabs\RouteAnnotation\Attributes\Any;
+use SoftmediaLabs\RouteAnnotation\Attributes\Route;
+use SoftmediaLabs\RouteAnnotation\Attributes\Fallback;
+use SoftmediaLabs\RouteAnnotation\Attributes\Prefix;
+use SoftmediaLabs\RouteAnnotation\Attributes\RouteName;
+use SoftmediaLabs\RouteAnnotation\Attributes\Domain;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutMiddleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Can;
+use SoftmediaLabs\RouteAnnotation\Attributes\Where;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereNumber;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlpha;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlphaNumeric;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUuid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUlid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereIn;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithTrashed;
+use SoftmediaLabs\RouteAnnotation\Attributes\ScopeBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutScopedBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\Defaults;
+use SoftmediaLabs\RouteAnnotation\Attributes\Resource;
+use SoftmediaLabs\RouteAnnotation\Attributes\ApiResource;
 ```
 
 ---

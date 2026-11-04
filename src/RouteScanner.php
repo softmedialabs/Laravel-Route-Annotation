@@ -1,11 +1,11 @@
 <?php
 
-namespace Softmedia\RouteAnnotation;
+namespace SoftmediaLabs\RouteAnnotation;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
-use Softmedia\RouteAnnotation\Scanner\ClassFinder;
-use Softmedia\RouteAnnotation\Scanner\ControllerScanner;
-use Softmedia\RouteAnnotation\Scanner\ScanResult;
+use SoftmediaLabs\RouteAnnotation\Scanner\ClassFinder;
+use SoftmediaLabs\RouteAnnotation\Scanner\ControllerScanner;
+use SoftmediaLabs\RouteAnnotation\Scanner\ScanResult;
 
 class RouteScanner
 {

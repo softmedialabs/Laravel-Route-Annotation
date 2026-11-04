@@ -1,6 +1,6 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Attributes;
+namespace SoftmediaLabs\RouteAnnotation\Attributes;
 
 use Attribute;
 

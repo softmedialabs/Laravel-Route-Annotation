@@ -1,5 +1,5 @@
 {
-    "name": "softmedia/route-annotation",
+    "name": "softmedialabs/laravel-route-annotation",
     "description": "Comprehensive PHP 8 Attribute-based Route Annotation library for Laravel",
     "type": "library",
     "license": "MIT",
@@ -17,18 +17,18 @@
     },
     "autoload": {
         "psr-4": {
-            "Softmedia\\RouteAnnotation\\": "src/"
+            "SoftmediaLabs\\RouteAnnotation\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Softmedia\\RouteAnnotation\\Tests\\": "tests/"
+            "SoftmediaLabs\\RouteAnnotation\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Softmedia\\RouteAnnotation\\RouteAnnotationServiceProvider"
+                "SoftmediaLabs\\RouteAnnotation\\RouteAnnotationServiceProvider"
             ]
         }
     }

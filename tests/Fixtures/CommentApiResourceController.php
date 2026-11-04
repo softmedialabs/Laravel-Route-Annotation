@@ -1,8 +1,8 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests\Fixtures;
+namespace SoftmediaLabs\RouteAnnotation\Tests\Fixtures;
 
-use Softmedia\RouteAnnotation\Attributes\ApiResource;
+use SoftmediaLabs\RouteAnnotation\Attributes\ApiResource;
 
 #[ApiResource('comments', except: ['destroy'])]
 class CommentApiResourceController

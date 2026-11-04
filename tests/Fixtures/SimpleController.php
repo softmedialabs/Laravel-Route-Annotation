@@ -1,9 +1,9 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests\Fixtures;
+namespace SoftmediaLabs\RouteAnnotation\Tests\Fixtures;
 
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Post;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Post;
 
 class SimpleController
 {

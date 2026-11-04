@@ -1,6 +1,6 @@
 # Route Annotation Attributes Catalog
 
-All attributes reside in the `Softmedia\RouteAnnotation\Attributes` namespace.
+All attributes reside in the `SoftmediaLabs\RouteAnnotation\Attributes` namespace.
 
 ---
 

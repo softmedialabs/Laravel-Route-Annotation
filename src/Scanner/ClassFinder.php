@@ -1,6 +1,6 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Scanner;
+namespace SoftmediaLabs\RouteAnnotation\Scanner;
 
 use PhpToken;
 use Symfony\Component\Finder\Finder;

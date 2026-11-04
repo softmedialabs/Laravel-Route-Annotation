@@ -1,16 +1,16 @@
 <?php
 
-namespace Softmedia\RouteAnnotation;
+namespace SoftmediaLabs\RouteAnnotation;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
-use Softmedia\RouteAnnotation\Console\Commands\RouteAnnotationCacheCommand;
-use Softmedia\RouteAnnotation\Console\Commands\RouteAnnotationClearCommand;
-use Softmedia\RouteAnnotation\Console\Commands\RouteAnnotationInstallAiCommand;
-use Softmedia\RouteAnnotation\Console\Commands\RouteAnnotationListCommand;
-use Softmedia\RouteAnnotation\Scanner\ClassFinder;
-use Softmedia\RouteAnnotation\Scanner\ControllerScanner;
+use SoftmediaLabs\RouteAnnotation\Console\Commands\RouteAnnotationCacheCommand;
+use SoftmediaLabs\RouteAnnotation\Console\Commands\RouteAnnotationClearCommand;
+use SoftmediaLabs\RouteAnnotation\Console\Commands\RouteAnnotationInstallAiCommand;
+use SoftmediaLabs\RouteAnnotation\Console\Commands\RouteAnnotationListCommand;
+use SoftmediaLabs\RouteAnnotation\Scanner\ClassFinder;
+use SoftmediaLabs\RouteAnnotation\Scanner\ControllerScanner;
 
 class RouteAnnotationServiceProvider extends ServiceProvider
 {

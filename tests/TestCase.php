@@ -1,6 +1,6 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests;
+namespace SoftmediaLabs\RouteAnnotation\Tests;
 
 use Tests\TestCase as BaseTestCase;
 

@@ -43,7 +43,7 @@ When implementing or editing routes, execute the following 4-step workflow:
 
 ### Step 3: Ensure Strict Anti-Pattern Adherence
 1. **NEVER touch route files**: Do NOT register annotated controllers in `routes/web.php` or `routes/api.php`.
-2. **Import every attribute**: Always include `use Softmedia\RouteAnnotation\Attributes\*`.
+2. **Import every attribute**: Always include `use SoftmediaLabs\RouteAnnotation\Attributes\*`.
 3. **Only public methods**: Attributes on `protected` or `private` methods are ignored by the scanner.
 
 ### Step 4: Verification

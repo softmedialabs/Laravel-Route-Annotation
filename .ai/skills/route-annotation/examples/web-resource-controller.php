@@ -6,9 +6,9 @@ use App\Models\Photo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\Resource;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Resource;
 
 #[Resource('photos', names: ['index' => 'photos.index', 'show' => 'photos.show'])]
 #[Middleware(['web', 'auth'])]

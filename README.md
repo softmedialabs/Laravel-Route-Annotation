@@ -1,6 +1,6 @@
 # Laravel Route Annotation
 
-[![Latest Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/softmedia/route-annotation)
+[![Latest Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/softmedialabs/laravel-route-annotation)
 [![PHP Version](https://img.shields.io/badge/php-%5E8.2%20%7C%20%5E8.3%20%7C%20%5E8.4-8892BF.svg)](https://php.net)
 [![Laravel Version](https://img.shields.io/badge/laravel-%5E11.0%20%7C%20%5E12.0%20%7C%20%5E13.0-FF2D20.svg)](https://laravel.com)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -28,12 +28,13 @@ Jika digunakan sebagai paket lokal di proyek Laravel Anda, pastikan path terdaft
 ```json
 "autoload": {
     "psr-4": {
-        "Softmedia\\RouteAnnotation\\": "src/route-annotation/src/"
+        "SoftmediaLabs\\RouteAnnotation\\": "src/route-annotation/src/"
     }
 }
 ```
 
 Jalankan:
+
 ```bash
 composer dump-autoload
 ```
@@ -45,7 +46,7 @@ Daftarkan service provider di `bootstrap/providers.php`:
 ```php
 return [
     App\Providers\AppServiceProvider::class,
-    Softmedia\RouteAnnotation\RouteAnnotationServiceProvider::class,
+    SoftmediaLabs\RouteAnnotation\RouteAnnotationServiceProvider::class,
 ];
 ```
 
@@ -58,6 +59,7 @@ php artisan vendor:publish --tag=route-annotation-config
 ```
 
 #### Setup untuk AI Agents (Antigravity, Claude Code, Cursor, Boost)
+
 Agar AI agent langsung otomatis paham dan menggunakan Route Annotation saat membuat/mengedit controller (mirip `laravel-boost`), jalankan:
 
 ```bash
@@ -65,11 +67,12 @@ php artisan route-annotation:install-ai
 ```
 
 Command ini secara otomatis:
+
 1. Mendeteksi apakah folder `.agents/` ada di root proyek; jika belum ada, otomatis dibuat.
 2. Mempublikasikan rules dan index ke `.agents/rules/route-annotation.md` dan `.agents/rules/index.md`.
 3. Menyediakan agent skill di `.agents/skills/route-annotation/SKILL.md`.
 4. Meng-update `AGENTS.md` di root proyek (menambahkan instruksi Route Annotation secara aman **tanpa me-replace** aturan yang sudah ada).
-*(Catatan: folder `.ai/` hanya berada di level library dan tidak akan mengotori root proyek)*.
+   _(Catatan: folder `.ai/` hanya berada di level library dan tidak akan mengotori root proyek)_.
 
 ---
 
@@ -80,15 +83,15 @@ Command ini secara otomatis:
 Pasang atribut pada method controller untuk menentukan metode HTTP dan URI:
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Post;
-use Softmedia\RouteAnnotation\Attributes\Put;
-use Softmedia\RouteAnnotation\Attributes\Patch;
-use Softmedia\RouteAnnotation\Attributes\Delete;
-use Softmedia\RouteAnnotation\Attributes\Options;
-use Softmedia\RouteAnnotation\Attributes\Any;
-use Softmedia\RouteAnnotation\Attributes\Route;
-use Softmedia\RouteAnnotation\Attributes\Fallback;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Post;
+use SoftmediaLabs\RouteAnnotation\Attributes\Put;
+use SoftmediaLabs\RouteAnnotation\Attributes\Patch;
+use SoftmediaLabs\RouteAnnotation\Attributes\Delete;
+use SoftmediaLabs\RouteAnnotation\Attributes\Options;
+use SoftmediaLabs\RouteAnnotation\Attributes\Any;
+use SoftmediaLabs\RouteAnnotation\Attributes\Route;
+use SoftmediaLabs\RouteAnnotation\Attributes\Fallback;
 
 class ArticleController
 {
@@ -123,7 +126,8 @@ class ArticleController
 }
 ```
 
-> **Catatan**: Atribut `Route` bersifat *repeatable*, artinya satu method bisa memiliki lebih dari satu route:
+> **Catatan**: Atribut `Route` bersifat _repeatable_, artinya satu method bisa memiliki lebih dari satu route:
+>
 > ```php
 > #[Get('/register/step-1')]
 > #[Post('/register/step-1')]
@@ -137,10 +141,10 @@ class ArticleController
 Atribut grouping dapat dipasang di level **Class Controller** (berlaku untuk semua method di controller tersebut) atau di level **Method**:
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Prefix;
-use Softmedia\RouteAnnotation\Attributes\RouteName;
-use Softmedia\RouteAnnotation\Attributes\Domain;
-use Softmedia\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Prefix;
+use SoftmediaLabs\RouteAnnotation\Attributes\RouteName;
+use SoftmediaLabs\RouteAnnotation\Attributes\Domain;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
 
 #[Prefix('admin/users', name: 'admin.users.')]
 #[Domain('{account}.myapp.com')]
@@ -165,11 +169,11 @@ class UserController
 Gunakan `#[Middleware]`, `#[WithoutMiddleware]`, dan `#[Can]`:
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\WithoutMiddleware;
-use Softmedia\RouteAnnotation\Attributes\Can;
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Delete;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutMiddleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Can;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Delete;
 
 #[Middleware(['auth', 'verified'])]
 class DashboardController
@@ -196,14 +200,14 @@ class DashboardController
 Library ini menyediakan helper regex parameter yang lengkap:
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Where;
-use Softmedia\RouteAnnotation\Attributes\WhereNumber;
-use Softmedia\RouteAnnotation\Attributes\WhereAlpha;
-use Softmedia\RouteAnnotation\Attributes\WhereAlphaNumeric;
-use Softmedia\RouteAnnotation\Attributes\WhereUuid;
-use Softmedia\RouteAnnotation\Attributes\WhereUlid;
-use Softmedia\RouteAnnotation\Attributes\WhereIn;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Where;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereNumber;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlpha;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlphaNumeric;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUuid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUlid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereIn;
 
 #[WhereNumber('user_id')] // Dapat dipasang di level class
 class ParameterController
@@ -250,11 +254,11 @@ class ParameterController
 ### 5. Model Binding & Fitur Lanjutan
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\WithTrashed;
-use Softmedia\RouteAnnotation\Attributes\ScopeBindings;
-use Softmedia\RouteAnnotation\Attributes\WithoutScopedBindings;
-use Softmedia\RouteAnnotation\Attributes\Defaults;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithTrashed;
+use SoftmediaLabs\RouteAnnotation\Attributes\ScopeBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutScopedBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\Defaults;
 
 class AdvancedController
 {
@@ -287,9 +291,9 @@ class AdvancedController
 Mendukung otomatisasi RESTful resource controller:
 
 ```php
-use Softmedia\RouteAnnotation\Attributes\Resource;
-use Softmedia\RouteAnnotation\Attributes\ApiResource;
-use Softmedia\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Resource;
+use SoftmediaLabs\RouteAnnotation\Attributes\ApiResource;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
 
 // Full Web Resource (index, create, store, show, edit, update, destroy)
 #[Resource('photos', only: ['index', 'show'])]
@@ -318,14 +322,14 @@ class PostApiController
 
 ## 🛠️ Artisan CLI Commands
 
-| Command | Deskripsi |
-|---|---|
+| Command                                   | Deskripsi                                                                              |
+| ----------------------------------------- | -------------------------------------------------------------------------------------- |
 | `php artisan route-annotation:install-ai` | Mempublikasikan panduan AI, memastikan folder `.agents/`, dan meng-update `AGENTS.md`. |
-| `php artisan route-annotation:list` | Menampilkan tabel rapi seluruh route & resource yang ditemukan dari anotasi. |
-| `php artisan route-annotation:cache` | Meng-cache hasil scanning controller ke file cache mandiri untuk performa tinggi. |
-| `php artisan route-annotation:clear` | Menghapus file cache anotasi. |
-| `php artisan route:list` | Route bawaan Laravel otomatis menampilkan seluruh route anotasi. |
-| `php artisan route:cache` | Route cache bawaan Laravel otomatis mendukung penuh route anotasi. |
+| `php artisan route-annotation:list`       | Menampilkan tabel rapi seluruh route & resource yang ditemukan dari anotasi.           |
+| `php artisan route-annotation:cache`      | Meng-cache hasil scanning controller ke file cache mandiri untuk performa tinggi.      |
+| `php artisan route-annotation:clear`      | Menghapus file cache anotasi.                                                          |
+| `php artisan route:list`                  | Route bawaan Laravel otomatis menampilkan seluruh route anotasi.                       |
+| `php artisan route:cache`                 | Route cache bawaan Laravel otomatis mendukung penuh route anotasi.                     |
 
 ---
 

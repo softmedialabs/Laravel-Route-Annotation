@@ -1,10 +1,10 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests\Fixtures;
+namespace SoftmediaLabs\RouteAnnotation\Tests\Fixtures;
 
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\Resource;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Resource;
 
 #[Resource('posts', name: 'posts', only: ['index', 'show'])]
 #[Middleware('auth')]

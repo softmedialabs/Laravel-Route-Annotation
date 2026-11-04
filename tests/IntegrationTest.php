@@ -1,9 +1,9 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests;
+namespace SoftmediaLabs\RouteAnnotation\Tests;
 
-use Softmedia\RouteAnnotation\RouteRegistrar;
-use Softmedia\RouteAnnotation\RouteScanner;
+use SoftmediaLabs\RouteAnnotation\RouteRegistrar;
+use SoftmediaLabs\RouteAnnotation\RouteScanner;
 
 class IntegrationTest extends TestCase
 {

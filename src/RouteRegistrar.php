@@ -1,12 +1,12 @@
 <?php
 
-namespace Softmedia\RouteAnnotation;
+namespace SoftmediaLabs\RouteAnnotation;
 
 use Illuminate\Routing\PendingResourceRegistration;
 use Illuminate\Routing\Router;
-use Softmedia\RouteAnnotation\Scanner\ResourceDefinition;
-use Softmedia\RouteAnnotation\Scanner\RouteDefinition;
-use Softmedia\RouteAnnotation\Scanner\ScanResult;
+use SoftmediaLabs\RouteAnnotation\Scanner\ResourceDefinition;
+use SoftmediaLabs\RouteAnnotation\Scanner\RouteDefinition;
+use SoftmediaLabs\RouteAnnotation\Scanner\ScanResult;
 
 class RouteRegistrar
 {

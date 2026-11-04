@@ -1,29 +1,29 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Scanner;
+namespace SoftmediaLabs\RouteAnnotation\Scanner;
 
 use ReflectionAttribute;
 use ReflectionClass;
 use ReflectionMethod;
-use Softmedia\RouteAnnotation\Attributes\Can;
-use Softmedia\RouteAnnotation\Attributes\Defaults;
-use Softmedia\RouteAnnotation\Attributes\Domain;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\Prefix;
-use Softmedia\RouteAnnotation\Attributes\Resource;
-use Softmedia\RouteAnnotation\Attributes\Route;
-use Softmedia\RouteAnnotation\Attributes\RouteName;
-use Softmedia\RouteAnnotation\Attributes\ScopeBindings;
-use Softmedia\RouteAnnotation\Attributes\Where;
-use Softmedia\RouteAnnotation\Attributes\WhereAlpha;
-use Softmedia\RouteAnnotation\Attributes\WhereAlphaNumeric;
-use Softmedia\RouteAnnotation\Attributes\WhereIn;
-use Softmedia\RouteAnnotation\Attributes\WhereNumber;
-use Softmedia\RouteAnnotation\Attributes\WhereUlid;
-use Softmedia\RouteAnnotation\Attributes\WhereUuid;
-use Softmedia\RouteAnnotation\Attributes\WithoutMiddleware;
-use Softmedia\RouteAnnotation\Attributes\WithoutScopedBindings;
-use Softmedia\RouteAnnotation\Attributes\WithTrashed;
+use SoftmediaLabs\RouteAnnotation\Attributes\Can;
+use SoftmediaLabs\RouteAnnotation\Attributes\Defaults;
+use SoftmediaLabs\RouteAnnotation\Attributes\Domain;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Prefix;
+use SoftmediaLabs\RouteAnnotation\Attributes\Resource;
+use SoftmediaLabs\RouteAnnotation\Attributes\Route;
+use SoftmediaLabs\RouteAnnotation\Attributes\RouteName;
+use SoftmediaLabs\RouteAnnotation\Attributes\ScopeBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\Where;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlpha;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlphaNumeric;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereIn;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereNumber;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUlid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUuid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutMiddleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithoutScopedBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithTrashed;
 
 class ControllerScanner
 {

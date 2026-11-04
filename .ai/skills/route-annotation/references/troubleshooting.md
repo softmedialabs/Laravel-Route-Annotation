@@ -15,7 +15,7 @@ This guide details common mistakes, agent anti-patterns, and troubleshooting ste
 - **Rule**: The scanner only registers `public` methods. Protected and private methods are ignored.
 
 ### 3. Missing Attribute Imports
-- **Mistake**: Using `#[Get]` without `use Softmedia\RouteAnnotation\Attributes\Get;`.
+- **Mistake**: Using `#[Get]` without `use SoftmediaLabs\RouteAnnotation\Attributes\Get;`.
 - **Rule**: Always import every attribute used in the controller header.
 
 ### 4. Overcomplicating URI Prefixes

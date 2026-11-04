@@ -1,9 +1,9 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Console\Commands;
+namespace SoftmediaLabs\RouteAnnotation\Console\Commands;
 
 use Illuminate\Console\Command;
-use Softmedia\RouteAnnotation\RouteScanner;
+use SoftmediaLabs\RouteAnnotation\RouteScanner;
 
 class RouteAnnotationListCommand extends Command
 {

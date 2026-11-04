@@ -1,16 +1,16 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests;
+namespace SoftmediaLabs\RouteAnnotation\Tests;
 
 use Illuminate\Routing\Route;
 use Illuminate\Routing\Router;
-use Softmedia\RouteAnnotation\RouteRegistrar;
-use Softmedia\RouteAnnotation\Scanner\ControllerScanner;
-use Softmedia\RouteAnnotation\Tests\Fixtures\AdminUserController;
-use Softmedia\RouteAnnotation\Tests\Fixtures\CommentApiResourceController;
-use Softmedia\RouteAnnotation\Tests\Fixtures\PostResourceController;
-use Softmedia\RouteAnnotation\Tests\Fixtures\SimpleController;
-use Softmedia\RouteAnnotation\Tests\Fixtures\SpecialRoutesController;
+use SoftmediaLabs\RouteAnnotation\RouteRegistrar;
+use SoftmediaLabs\RouteAnnotation\Scanner\ControllerScanner;
+use SoftmediaLabs\RouteAnnotation\Tests\Fixtures\AdminUserController;
+use SoftmediaLabs\RouteAnnotation\Tests\Fixtures\CommentApiResourceController;
+use SoftmediaLabs\RouteAnnotation\Tests\Fixtures\PostResourceController;
+use SoftmediaLabs\RouteAnnotation\Tests\Fixtures\SimpleController;
+use SoftmediaLabs\RouteAnnotation\Tests\Fixtures\SpecialRoutesController;
 
 class RouteRegistrarTest extends TestCase
 {

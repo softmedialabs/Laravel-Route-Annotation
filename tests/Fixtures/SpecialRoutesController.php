@@ -1,15 +1,15 @@
 <?php
 
-namespace Softmedia\RouteAnnotation\Tests\Fixtures;
+namespace SoftmediaLabs\RouteAnnotation\Tests\Fixtures;
 
-use Softmedia\RouteAnnotation\Attributes\Fallback;
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Post;
-use Softmedia\RouteAnnotation\Attributes\ScopeBindings;
-use Softmedia\RouteAnnotation\Attributes\WhereAlpha;
-use Softmedia\RouteAnnotation\Attributes\WhereAlphaNumeric;
-use Softmedia\RouteAnnotation\Attributes\WhereUlid;
-use Softmedia\RouteAnnotation\Attributes\WhereUuid;
+use SoftmediaLabs\RouteAnnotation\Attributes\Fallback;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Post;
+use SoftmediaLabs\RouteAnnotation\Attributes\ScopeBindings;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlpha;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereAlphaNumeric;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUlid;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereUuid;
 
 class SpecialRoutesController
 {

@@ -9,17 +9,17 @@ use App\Http\Resources\PostResource;
 use App\Models\Post;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Softmedia\RouteAnnotation\Attributes\Can;
-use Softmedia\RouteAnnotation\Attributes\Delete;
-use Softmedia\RouteAnnotation\Attributes\Get;
-use Softmedia\RouteAnnotation\Attributes\Middleware;
-use Softmedia\RouteAnnotation\Attributes\Patch;
-use Softmedia\RouteAnnotation\Attributes\Post as HttpPost;
-use Softmedia\RouteAnnotation\Attributes\Prefix;
-use Softmedia\RouteAnnotation\Attributes\Put;
-use Softmedia\RouteAnnotation\Attributes\WhereIn;
-use Softmedia\RouteAnnotation\Attributes\WhereNumber;
-use Softmedia\RouteAnnotation\Attributes\WithTrashed;
+use SoftmediaLabs\RouteAnnotation\Attributes\Can;
+use SoftmediaLabs\RouteAnnotation\Attributes\Delete;
+use SoftmediaLabs\RouteAnnotation\Attributes\Get;
+use SoftmediaLabs\RouteAnnotation\Attributes\Middleware;
+use SoftmediaLabs\RouteAnnotation\Attributes\Patch;
+use SoftmediaLabs\RouteAnnotation\Attributes\Post as HttpPost;
+use SoftmediaLabs\RouteAnnotation\Attributes\Prefix;
+use SoftmediaLabs\RouteAnnotation\Attributes\Put;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereIn;
+use SoftmediaLabs\RouteAnnotation\Attributes\WhereNumber;
+use SoftmediaLabs\RouteAnnotation\Attributes\WithTrashed;
 
 #[Prefix('api/v1/posts', name: 'api.v1.posts.')]
 #[Middleware(['api', 'auth:sanctum'])]
