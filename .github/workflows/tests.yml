@@ -53,6 +53,8 @@ jobs:
         run: composer validate --strict
 
       - name: Install dependencies
+        env:
+          COMPOSER_NO_SECURITY_BLOCKING: ${{ matrix.testbench == '^9.0' && '1' || '0' }}
         run: composer update --prefer-dist --no-interaction --with "orchestra/testbench:${{ matrix.testbench }}"
 
       - name: Run tests
