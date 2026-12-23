@@ -48,13 +48,40 @@ class RouteScanner
     public function putCache(string $cachePath, ScanResult $result): bool
     {
         $dir = dirname($cachePath);
-        if (! is_dir($dir)) {
-            @mkdir($dir, 0755, true);
+        if (! is_dir($dir) && ! @mkdir($dir, 0755, true) && ! is_dir($dir)) {
+            return false;
+        }
+
+        $dir = realpath($dir);
+        if ($dir === false) {
+            return false;
+        }
+
+        $temporaryPath = @tempnam($dir, '.route-annotation-');
+        if ($temporaryPath === false || dirname($temporaryPath) !== $dir) {
+            if ($temporaryPath !== false) {
+                @unlink($temporaryPath);
+            }
+
+            return false;
         }
 
         $content = '<?php'.PHP_EOL.PHP_EOL.'return '.var_export($result->toArray(), true).';'.PHP_EOL;
+        if (@file_put_contents($temporaryPath, $content, LOCK_EX) !== strlen($content)) {
+            @unlink($temporaryPath);
 
-        return (bool) @file_put_contents($cachePath, $content);
+            return false;
+        }
+
+        $permissions = @fileperms($cachePath);
+        $permissions = $permissions === false ? (0666 & ~umask()) : ($permissions & 0777);
+        if (! @chmod($temporaryPath, $permissions) || ! @rename($temporaryPath, $cachePath)) {
+            @unlink($temporaryPath);
+
+            return false;
+        }
+
+        return true;
     }
 
     public function clearCache(string $cachePath): bool

@@ -87,4 +87,17 @@ class InstallAiCommandTest extends TestCase
         $count = substr_count($secondRunContent, '<!-- route-annotation:start -->');
         $this->assertSame(1, $count, 'Should only have 1 route-annotation block after re-running install-ai');
     }
+
+    public function test_install_ai_fails_without_changing_agents_when_marker_is_incomplete(): void
+    {
+        $agentsFile = base_path('AGENTS.md');
+        $existingContent = "# Custom Guidelines\n\n<!-- route-annotation:start -->\nIncomplete block.";
+        $this->files->put($agentsFile, $existingContent);
+
+        $this->artisan('route-annotation:install-ai')
+            ->expectsOutputToContain('incomplete Route Annotation markers')
+            ->assertExitCode(1);
+
+        $this->assertSame($existingContent, $this->files->get($agentsFile));
+    }
 }

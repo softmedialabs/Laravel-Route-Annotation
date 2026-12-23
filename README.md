@@ -21,27 +21,13 @@ Library Laravel modern untuk mendefinisikan routing langsung di controller mengg
 
 ## 📦 Instalasi
 
-### 1. Tambahkan ke Proyek
-
-Jika digunakan sebagai paket lokal di proyek Laravel Anda, pastikan path terdaftar di `composer.json` root aplikasi:
-
-```json
-"autoload": {
-    "psr-4": {
-        "SoftmediaLabs\\RouteAnnotation\\": "src/route-annotation/src/"
-    }
-}
-```
-
-Jalankan:
+### 1. Instal melalui Composer
 
 ```bash
-composer dump-autoload
+composer require softmedialabs/laravel-route-annotation
 ```
 
-### 2. Registrasi Service Provider (Laravel 11+)
-
-Daftarkan service provider di `bootstrap/providers.php`:
+Laravel akan mendaftarkan service provider secara otomatis melalui package discovery. Jika package discovery dinonaktifkan, tambahkan provider secara manual ke `bootstrap/providers.php`:
 
 ```php
 return [
@@ -50,7 +36,7 @@ return [
 ];
 ```
 
-### 3. Publish Konfigurasi & AI Agent Guidelines
+### 2. Publish Konfigurasi & AI Agent Guidelines
 
 Publikasikan file konfigurasi `config/route-annotation.php`:
 

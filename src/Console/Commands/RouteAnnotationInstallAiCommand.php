@@ -76,7 +76,9 @@ class RouteAnnotationInstallAiCommand extends Command
         $this->info('✓ Agent skill, references, & examples berhasil disalin ke: .agents/skills/route-annotation/');
 
         // 4. Update AGENTS.md (append/update, do NOT overwrite)
-        $this->updateAgentsMarkdown($files, $agentsFile);
+        if (! $this->updateAgentsMarkdown($files, $agentsFile)) {
+            return self::FAILURE;
+        }
 
         $this->info('AI assistant setup complete! AI agents are now fully configured in .agents/ folder.');
 
@@ -86,7 +88,7 @@ class RouteAnnotationInstallAiCommand extends Command
     /**
      * Update AGENTS.md by preserving existing content and updating/appending the guidelines block.
      */
-    protected function updateAgentsMarkdown(Filesystem $files, string $filePath): void
+    protected function updateAgentsMarkdown(Filesystem $files, string $filePath): bool
     {
         $snippet = <<<'MARKDOWN'
 <!-- route-annotation:start -->
@@ -102,14 +104,33 @@ MARKDOWN;
 
         if ($files->exists($filePath)) {
             $content = $files->get($filePath);
+            $startMarker = '<!-- route-annotation:start -->';
+            $endMarker = '<!-- route-annotation:end -->';
+            $startPosition = strpos($content, $startMarker);
+            $endPosition = $startPosition === false
+                ? false
+                : strpos($content, $endMarker, $startPosition + strlen($startMarker));
 
-            if (str_contains($content, '<!-- route-annotation:start -->')) {
+            if (str_contains($content, $startMarker) || str_contains($content, $endMarker)) {
+                if ($startPosition === false || $endPosition === false) {
+                    $this->error('AGENTS.md contains incomplete Route Annotation markers. Repair them before rerunning this command.');
+
+                    return false;
+                }
+
                 // Replace existing route-annotation block without affecting the rest of the file
                 $updatedContent = preg_replace(
                     '/<!-- route-annotation:start -->.*?<!-- route-annotation:end -->/s',
                     $snippet,
                     $content
                 );
+
+                if ($updatedContent === null) {
+                    $this->error('Could not update the Route Annotation block in AGENTS.md.');
+
+                    return false;
+                }
+
                 $files->put($filePath, $updatedContent);
                 $this->info('✓ Konten AGENTS.md berhasil diperbarui (blok Route Annotation di-update).');
             } else {
@@ -124,5 +145,7 @@ MARKDOWN;
             $files->put($filePath, $newContent);
             $this->info('✓ File AGENTS.md baru berhasil dibuat dengan aturan Route Annotation.');
         }
+
+        return true;
     }
 }
